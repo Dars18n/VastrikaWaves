@@ -1,0 +1,61 @@
+/* Vastrika Waves — small additions on top of Tailwind */
+.material-symbols-outlined {
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+  overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+}
+html { scroll-behavior: smooth; }
+body.no-scroll { overflow: hidden; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Image placeholder while loading or if a remote image fails */
+.img-fallback { background: #FAEAEA; }
+
+/* Filter chips */
+.filter-chip {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  border-radius: 9999px; border: 1px solid #D9C1C1; background: #fff; color: #211A1A;
+  padding: 8px 16px; transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out;
+}
+.filter-chip:hover { border-color: #300007; color: #300007; }
+.filter-chip[aria-pressed="true"] { border-color: #300007; background: #300007; color: #fff; }
+
+/* Mobile menu links */
+.menu-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid #F4E5E4;
+  font-family: "Poppins", system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #211A1A;
+}
+.menu-link:hover { color: #300007; }
+.menu-link .material-symbols-outlined { color: #867272; font-size: 20px; }
+
+/* Checkout form fields */
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field > span { font-family: "Poppins", system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .4px; color: #534343; }
+.field input, .field textarea {
+  width: 100%; border-radius: 12px; border: 1px solid #D9C1C1; background: #FAF7F2;
+  padding: 10px 14px; font-size: 14px; color: #211A1A;
+}
+.field input:focus, .field textarea:focus { border-color: #300007; box-shadow: none; outline: none; }
+.field.invalid input, .field.invalid textarea { border-color: #BA1A1A; }
+.pay-option {
+  display: flex; align-items: center; gap: 10px; border: 1px solid #D9C1C1; border-radius: 12px;
+  padding: 10px 14px; font-size: 14px; cursor: pointer;
+}
+.pay-option:has(input:checked) { border-color: #300007; background: #FFF0F0; }
+.pay-option input { color: #300007; }
+
+/* Overlay + panel animations */
+.overlay { animation: fadeIn .28s cubic-bezier(.2,0,0,1); }
+.panel-right { animation: slideRight .28s cubic-bezier(.2,0,0,1); }
+.panel-left { animation: slideLeft .28s cubic-bezier(.2,0,0,1); }
+.panel-up { animation: slideUp .28s cubic-bezier(.2,0,0,1); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideRight { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes slideLeft { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .overlay, .panel-right, .panel-left, .panel-up { animation: none; }
+}

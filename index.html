@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vastrika Waves — Curated Indian Sarees</title>
+  <meta name="description" content="Vastrika Waves: heirloom Kanjivarams, Banarasi silks, Chanderi, organza and handloom linen sarees, sourced directly from master weavers across India.">
+  <meta name="theme-color" content="#4D1219">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500;600;700&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-ivory-ground text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Announcement Strip -->
+    <div class="bg-brand-maroon text-light-on-primary px-gutter-md lg:px-gutter-xl py-gutter-sm text-center">
+      <p class="font-label text-label-sm sm:text-label-md tracking-wide">
+        <span class="hidden sm:inline">Complimentary Pan-India Shipping · Silk Mark Certified Handlooms · Handpicked with Love</span>
+        <span class="sm:hidden">Free Pan-India Shipping · Silk Mark Certified</span>
+      </p>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-gutter-sm lg:gap-gutter-lg px-gutter-md lg:px-gutter-xl py-gutter-sm lg:py-gutter-md">
+        <div class="flex items-center gap-gutter-xs">
+          <!-- Mobile menu button -->
+          <button id="open-menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+          <!-- Brand Logo -->
+          <a href="#top" class="flex shrink-0 items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+            <img src="assets/img/logo.png" alt="Vastrika Waves emblem" class="h-10 w-10 lg:h-12 lg:w-12 shrink-0 rounded-full object-cover border border-brand-gold">
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md lg:text-title-lg font-semibold text-light-primary leading-tight whitespace-nowrap">Vastrika Waves</span>
+              <span class="hidden sm:block font-label text-label-sm text-light-secondary tracking-wider uppercase whitespace-nowrap">Weaving India Together</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#occasions" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Collections</a>
+          <a href="#curated-edit" data-nav-filter="Kanjivaram" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Silks</a>
+          <a href="#curated-edit" data-nav-filter="Linen" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Handloom</a>
+          <a href="#craft-story" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Weavers</a>
+        </nav>
+
+        <!-- Search & Utility Actions -->
+        <div class="flex shrink-0 items-center gap-gutter-xs sm:gap-gutter-sm">
+          <form id="header-search-form" role="search" class="hidden md:flex w-56 items-center rounded-full border border-light-outline-variant bg-ivory-ground px-gutter-md py-gutter-sm focus-within:border-light-primary">
+            <input id="desktop-search-input" data-search-input type="search" aria-label="Search sarees by weave, fabric, or occasion" placeholder="Search Banarasi, Organza..." class="w-full border-0 bg-transparent p-0 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center text-light-primary hover:text-light-secondary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <button id="toggle-mobile-search" type="button" aria-label="Search sarees" aria-controls="mobile-search" aria-expanded="false" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant text-light-on-surface hover:border-brand-gold hover:text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+
+          <button id="wishlist-btn" type="button" aria-label="Saved sarees" class="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:border-brand-gold hover:text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            <span id="wishlist-count" class="hidden absolute -top-1 -right-1 h-5 w-5 items-center justify-center rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">0</span>
+          </button>
+
+          <button id="open-bag-btn" type="button" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary h-10 w-10 sm:w-auto sm:px-gutter-md text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline font-label text-label-lg">Bag</span>
+            <span id="bag-count" class="absolute -top-1 -right-1 sm:static font-mono text-mono-sm tabular-nums rounded-full bg-brand-gold text-light-primary px-1.5 sm:px-gutter-sm py-0.5 leading-none sm:leading-4">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile search row -->
+      <div id="mobile-search" class="hidden md:hidden border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+        <form id="mobile-search-form" role="search" class="flex items-center rounded-full border border-light-outline-variant bg-ivory-ground px-gutter-md py-gutter-sm focus-within:border-light-primary">
+          <span class="material-symbols-outlined text-title-lg text-light-outline mr-gutter-sm" aria-hidden="true">search</span>
+          <input id="mobile-search-input" data-search-input type="search" aria-label="Search sarees by weave, fabric, or occasion" placeholder="Search Banarasi, Organza..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+        </form>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl py-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <!-- Hero Editorial Image (first on mobile) -->
+          <div class="lg:col-span-6 lg:order-2">
+            <div class="relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8XekcluOpv5rVmr0lolaInG95XcbwFrsFEDw8BZplB06mUO52HvuY-LwJiYA-MYTcRf51yGGSZWJsNEK2cFulEtBAh2sbMZAIQvXC2Vo28IJV2olW6eZYTDZHS1fjk_7--0QVjUNnyM7vubeFisExV0setoLqp2qCrjdkqsOkmB-pY2Hd-QJ1eHDeisPfP7JfpSiNIHfUbXqCHw6dUb2xrZNeBZH89dvazXCSZthN43dHt_Y" alt="Woman draped in a deep maroon and antique gold Kanjivaram silk saree in a sunlit sandstone courtyard" class="img-fallback w-full h-[380px] sm:h-[480px] lg:h-[560px] object-cover rounded-md">
+              <div class="mt-gutter-sm flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Featured: Royal Maroon Korvai Kanjivaram</span>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">₹24,500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 lg:order-1 flex flex-col items-start gap-gutter-md lg:gap-gutter-lg lg:pr-gutter-lg">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full border border-brand-gold bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-md text-light-secondary uppercase tracking-wider">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              All-Occasion Curated Mix
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile sm:text-display-md lg:text-display-lg text-light-on-surface text-balance">
+              Woven in Tradition, Draped for Today
+            </h1>
+
+            <p class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Discover heirloom Kanjivarams, luminous Banarasi silks, and featherlight handpainted organzas—sourced directly from master weaving clusters across India.
+            </p>
+
+            <div class="flex w-full sm:w-auto flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md pt-gutter-sm">
+              <a href="#curated-edit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                <span class="font-label text-label-lg">Explore Curated Mix</span>
+              </a>
+              <a href="#occasions" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-primary bg-light-surface-container-lowest px-gutter-xl py-gutter-md text-light-primary transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+                <span class="font-label text-label-lg">Shop by Occasion</span>
+              </a>
+            </div>
+
+            <!-- Trust Strip -->
+            <div class="grid grid-cols-3 gap-gutter-md lg:gap-gutter-lg border-t border-light-outline-variant pt-gutter-lg w-full mt-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-label-lg sm:text-title-md text-light-primary">100% Pure Silk</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Silk Mark certified</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-label-lg sm:text-title-md text-light-primary">42+ Clusters</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Direct from looms</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-label-lg sm:text-title-md text-light-primary">Free Fall &amp; Pico</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Ready-to-drape finish</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop by Occasion -->
+      <section id="occasions" class="border-y border-light-outline-variant bg-light-surface-container-lowest py-gutter-xl lg:py-section scroll-mt-24">
+        <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm md:gap-gutter-lg mb-gutter-lg lg:mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-secondary uppercase tracking-wider">Curated by Moment</span>
+              <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface">Shop by Occasion</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md md:text-right">
+              From sacred wedding pheras to sunlit brunches, find the drape tailored for your celebration.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-sm sm:gap-gutter-md lg:gap-gutter-lg">
+            <a href="#curated-edit" data-occasion-filter="Banarasi" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
+              <div class="overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdCt00xoeeM_Twzxe47N3tfBbnZaKG-IWT9dsYlKuG9tpItHD-7-x9nK00AGGGlSTiGbBuLNLTyn9V6Kde2siYaXy7ezkPPwgAmyxp2grqmH6p0AmBVPsaBqyndwc9tAFWnmkkAoughFux3G9MG0hVpyC4QFWfOBc0W7PryNdUm9QTVxbVCzGEs9tfRoZ3gqYjBgPQnS9opmxyf9GuLnLKJBVnL4wizfnwmeQ-32ebqiv0Nsw" alt="Crimson Banarasi bridal silk saree with gold zari" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Bridal &amp; Trousseau</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Heirloom Katan &amp; Kanjivaram Zari</p>
+              </div>
+            </a>
+
+            <a href="#curated-edit" data-occasion-filter="Chanderi" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
+              <div class="overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsSR345nSiD4QasMJyw4idRIj3W76ncJ97Z9TQaXAAX6zW42bJxa5xxd7_UVO50HmyB4KLW66KltldjLMR-PHQ1GDRK5EDyRPn2t5G5zpRwnT11SdcX9RvhAchbvUZRW-4gPQVpVITUI5g4kXKCj083oPxN8rB1SkDa4FAHhvUB3Ej2ghs9omsqT-db1P3XVI2wRsc2OupAtYpnoVblKbuca1Lc97Dy1U8K6FzIEWJY83wtiY" alt="Luminous mustard gold and emerald Chanderi festive saree" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Festive Silks</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Luminous Chanderi &amp; Paithani</p>
+              </div>
+            </a>
+
+            <a href="#curated-edit" data-occasion-filter="Linen" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
+              <div class="overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6uQIFzQMiNkRxk3oSwCntAXzguqWrK_PNfFBMtjhev8psyvY83KjlXcjnW8NfALiQ5k447PdQCV5cxybThOFVQgsAPSOKwoZipWIGLpVNgkRCfpyQLLRAoySdVutm9kdBrL7xzEOp37c15TLD-mtzGDA03dNKQfxhNo9wxlxL8ckK4YKqZLrABcsCO6tCatQlK2he9ls608JMbXKKMV6cGsx05SD5XnDA9J_N9iHeLU_TkzS5mQ" alt="Stacked handloom tussar and linen sarees in earthy tones" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Handloom Heritage</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Breathable Tussar &amp; Linen</p>
+              </div>
+            </a>
+
+            <a href="#curated-edit" data-occasion-filter="Organza" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
+              <div class="overflow-hidden rounded-sm bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDiSGOji0yi-vjhtojFF1cLGg_0xOoxSHbYTE15WV7IAMlqQebVDcUrkGUDDb3OlXPE4mUHppsNz7Ft0c-VEw7C1gxMTTc-g4UgXfC5Otxyt2RtJpZ2Et9dLES-RjAzO34PzKKDvGu4TP2Y1mX1nu7po0niQGkDFcGx5wh7oHzILPc8AEXXvNgM5qaehaEXJJ_XqeFeXckjbP2_8cGypzVYqCWIxBk7IZVVMPBlZxikFue03EeRpND5AS4" alt="Pastel blush handpainted floral organza saree" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Contemporary Drapes</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Handpainted Organza &amp; Tissue</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Saree Edit (Filterable Grid) -->
+      <section id="curated-edit" class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl py-gutter-xl lg:py-section scroll-mt-24">
+        <div class="flex flex-col lg:flex-row lg:flex-wrap lg:items-end justify-between gap-gutter-md lg:gap-gutter-lg mb-gutter-lg lg:mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-secondary uppercase tracking-wider">New Arrivals</span>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface">The Curated Edit</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm lg:items-end">
+            <!-- Filter Chips (scroll sideways on mobile) -->
+            <div id="filter-chips" class="no-scrollbar -mx-gutter-md px-gutter-md lg:mx-0 lg:px-0 flex items-center gap-gutter-sm overflow-x-auto lg:flex-wrap" role="group" aria-label="Filter sarees by weave">
+              <button type="button" data-filter="All" class="filter-chip"><span class="font-label text-label-md">All Weaves</span></button>
+              <button type="button" data-filter="Banarasi" class="filter-chip"><span class="font-label text-label-md">Banarasi</span></button>
+              <button type="button" data-filter="Kanjivaram" class="filter-chip"><span class="font-label text-label-md">Kanjivaram</span></button>
+              <button type="button" data-filter="Chanderi" class="filter-chip"><span class="font-label text-label-md">Chanderi</span></button>
+              <button type="button" data-filter="Organza" class="filter-chip"><span class="font-label text-label-md">Organza</span></button>
+              <button type="button" data-filter="Linen" class="filter-chip"><span class="font-label text-label-md">Linen</span></button>
+            </div>
+            <div class="flex items-center justify-between lg:justify-end gap-gutter-md">
+              <span id="result-count" class="font-body text-body-sm text-light-on-surface-variant" aria-live="polite"></span>
+              <label class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant">
+                Sort
+                <select id="sort-select" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-1 pl-gutter-md pr-8 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-sm sm:gap-gutter-md lg:gap-gutter-lg"></div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center">
+          <p class="font-title text-title-md text-light-on-surface mb-gutter-sm">No sarees match that weave or search.</p>
+          <button type="button" id="reset-filters-btn" class="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary">
+            <span class="font-label text-label-md">Show All Sarees</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Craft & Loom Story -->
+      <section id="craft-story" class="border-t border-light-outline-variant bg-brand-maroon text-light-on-primary py-gutter-xl lg:py-section scroll-mt-24">
+        <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg lg:gap-gutter-xl">
+            <div class="lg:col-span-6">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnUzX3zSIVth7Aex2hF9SfvPty7VRk9Z-9_PvMUeVaxpbJr7isl2luionVjw3GFnS1EKY2YXYXeO1swo9eNoIPYWeViJGnLUoE9UHXA_AeLfB9EHULahNSuk5suGhYCztyDFxLuLRB_jwQQk6iEFT2J3223NiwEc9hcBqV3aWPelyctCNJYmeQA2ahBgJimGnmh6Tk-7n3_ujQxwxVN2F-91wm4PUOHXbePW-I8N2QRW91qcM" alt="Master Indian handloom weaver hands working golden zari threads on a wooden loom" loading="lazy" class="img-fallback w-full h-60 sm:h-80 object-cover rounded-lg border border-brand-gold">
+            </div>
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md lg:pl-gutter-lg">
+              <span class="font-label text-label-md text-brand-gold uppercase tracking-wider">Weaving India Together</span>
+              <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-primary text-balance">Six Yards of Living Heritage</h2>
+              <p class="font-body text-body-md sm:text-body-lg text-light-on-primary-container text-pretty">
+                Every Vastrika Waves saree begins on a family-owned pit loom in Varanasi, Kanchipuram, Chanderi, or Bhagalpur. We partner directly with 180+ master weavers to preserve authentic zari techniques and ensure fair artisan livelihoods.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md lg:gap-gutter-lg pt-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-brand-gold" aria-hidden="true">workspace_premium</span>
+                  <span class="font-label text-label-lg text-light-on-primary">Handloom Mark</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-brand-gold" aria-hidden="true">eco</span>
+                  <span class="font-label text-label-lg text-light-on-primary">Natural &amp; Azo-Free Dyes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer care info (footer links land here) -->
+      <section id="care" class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl py-gutter-xl lg:py-section scroll-mt-24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg">
+          <div id="silk-care" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm scroll-mt-24">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">dry_cleaning</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Silk Care Guide</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Dry clean only for the first wash. Store folded in a muslin cloth, refold every few months, and keep zari away from perfume and direct sunlight.</p>
+          </div>
+          <div id="shipping" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm scroll-mt-24">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">local_shipping</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Shipping &amp; Returns</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Free pan-India shipping in 3–7 working days. Unworn sarees with tags can be returned within 7 days of delivery.</p>
+          </div>
+          <div id="styling" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm scroll-mt-24">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">videocam</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Book Video Styling</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">See any saree live on a video call with our stylists before you buy.</p>
+            <button type="button" id="book-styling-btn" class="self-start mt-gutter-xs rounded-full border border-light-primary px-gutter-lg py-gutter-sm text-light-primary hover:bg-light-surface-container-low">
+              <span class="font-label text-label-md">Request a Call</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest py-gutter-xl">
+      <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
+        <div class="grid grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+          <div class="col-span-2 lg:col-span-4 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="assets/img/logo.png" alt="Vastrika Waves emblem" class="h-12 w-12 rounded-full object-cover border border-brand-gold">
+              <div class="flex flex-col">
+                <span class="font-headline text-title-lg text-light-primary">Vastrika Waves</span>
+                <span class="font-label text-label-sm text-light-secondary">Handpicked with Love</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant max-w-xs">
+              Curated Indian sarees celebrating regional handlooms, heirloom silks, and effortless contemporary drapes.
+            </p>
+          </div>
+
+          <div class="col-span-1 lg:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">Shop Weaves</h3>
+            <a href="#curated-edit" data-nav-filter="Banarasi" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Banarasi Katan</a>
+            <a href="#curated-edit" data-nav-filter="Kanjivaram" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Kanjivaram Silk</a>
+            <a href="#curated-edit" data-nav-filter="Organza" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Silk Organza</a>
+            <a href="#curated-edit" data-nav-filter="Linen" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Bhagalpuri Linen</a>
+          </div>
+
+          <div class="col-span-1 lg:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">Customer Care</h3>
+            <a href="#silk-care" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Silk Care Guide</a>
+            <a href="#shipping" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Shipping &amp; Returns</a>
+            <a href="#styling" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Book Video Styling</a>
+          </div>
+
+          <div class="col-span-2 lg:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">Join the Loom Journal</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Early access to small-batch festive weaves and trunk shows.</p>
+            <form id="newsletter-form" class="flex items-center gap-gutter-sm mt-gutter-xs">
+              <input type="email" required placeholder="you@domain.com" aria-label="Email address" class="min-w-0 flex-1 rounded-full border border-light-outline-variant bg-ivory-ground px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+              <button type="submit" class="shrink-0 rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary hover:bg-light-primary-container">
+                <span class="font-label text-label-md">Subscribe</span>
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="pt-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-xs text-center">
+          <span class="font-body text-body-sm text-light-outline">© <span id="year">2026</span> Vastrika Waves. All rights reserved.</span>
+          <span class="font-body text-body-sm text-light-outline">Crafted in India · Worldwide Shipping</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="overlay hidden fixed inset-0 z-50 flex bg-light-on-surface/40" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="panel panel-left flex w-[85%] max-w-sm flex-col bg-light-surface-container-lowest p-gutter-lg border-r border-light-outline-variant">
+      <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="assets/img/logo.png" alt="" class="h-10 w-10 rounded-full object-cover border border-brand-gold">
+          <span class="font-headline text-title-lg text-light-primary">Vastrika Waves</span>
+        </div>
+        <button type="button" data-close aria-label="Close menu" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-outline-variant hover:border-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile navigation" class="flex flex-col py-gutter-md">
+        <a href="#occasions" class="menu-link">Collections <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>
+        <a href="#curated-edit" data-nav-filter="Kanjivaram" class="menu-link">Silks <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>
+        <a href="#curated-edit" data-nav-filter="Linen" class="menu-link">Handloom <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>
+        <a href="#craft-story" class="menu-link">Weavers <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>
+        <a href="#care" class="menu-link">Customer Care <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>
+      </nav>
+      <div class="mt-auto rounded-md bg-ivory-ground border border-light-outline-variant p-gutter-md">
+        <p class="font-label text-label-md text-light-secondary uppercase tracking-wider">Weaving India Together</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Free pan-India shipping on every saree.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div id="bag-drawer" class="overlay hidden fixed inset-0 z-50 flex justify-end bg-light-on-surface/40" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+    <div class="panel panel-right flex w-full max-w-md flex-col bg-light-surface-container-lowest p-gutter-md sm:p-gutter-lg border-l border-light-outline-variant">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+        <h2 id="bag-title" class="font-headline text-headline-md text-light-primary">Your Shopping Bag</h2>
+        <button type="button" data-close aria-label="Close shopping bag" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="bag-items" class="flex-1 overflow-y-auto py-gutter-md flex flex-col gap-gutter-md"></div>
+      <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Shipping</span>
+          <span class="font-body text-body-sm text-light-secondary">Free</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-light-on-surface">Subtotal</span>
+          <span id="bag-subtotal" class="font-mono text-mono-md text-light-primary tabular-nums">₹0</span>
+        </div>
+        <button type="button" id="checkout-btn" class="mt-gutter-xs w-full rounded-full bg-light-primary py-gutter-md text-light-on-primary hover:bg-light-primary-container disabled:opacity-40 disabled:cursor-not-allowed">
+          <span class="font-label text-label-lg">Proceed to Checkout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-drawer" class="overlay hidden fixed inset-0 z-50 flex justify-end bg-light-on-surface/40" role="dialog" aria-modal="true" aria-labelledby="wishlist-title">
+    <div class="panel panel-right flex w-full max-w-md flex-col bg-light-surface-container-lowest p-gutter-md sm:p-gutter-lg border-l border-light-outline-variant">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+        <h2 id="wishlist-title" class="font-headline text-headline-md text-light-primary">Saved Sarees</h2>
+        <button type="button" data-close aria-label="Close saved sarees" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="wishlist-items" class="flex-1 overflow-y-auto py-gutter-md flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <!-- Product Quick View -->
+  <div id="product-modal" class="overlay hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/40 sm:p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="pm-name">
+    <div class="panel panel-up relative w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-lg sm:rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+      <button type="button" data-close aria-label="Close product details" class="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <img id="pm-image" src="" alt="" class="img-fallback w-full h-80 sm:h-full sm:min-h-[460px] object-cover sm:rounded-l-lg">
+        <div class="flex flex-col gap-gutter-md p-gutter-lg">
+          <span id="pm-badge" class="self-start rounded-full border border-brand-gold px-gutter-sm py-0.5 font-label text-label-sm text-light-secondary uppercase tracking-wider"></span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="pm-name" class="font-headline text-headline-md text-light-on-surface"></h2>
+            <p id="pm-subtitle" class="font-body text-body-sm text-light-on-surface-variant"></p>
+          </div>
+          <span id="pm-price" class="font-mono text-mono-md text-light-primary tabular-nums text-title-lg"></span>
+          <p id="pm-description" class="font-body text-body-md text-light-on-surface-variant"></p>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+            <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">straighten</span>5.5 m saree + 0.8 m blouse piece</li>
+            <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">content_cut</span>Free fall &amp; pico, ready to drape</li>
+            <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">local_shipping</span>Ships in 2–3 days · Free delivery</li>
+          </ul>
+          <div class="mt-auto flex items-center gap-gutter-sm pt-gutter-sm">
+            <button type="button" id="pm-add" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-md text-light-on-primary hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span class="font-label text-label-lg">Add to Bag</span>
+            </button>
+            <button type="button" id="pm-wish" aria-label="Save to wishlist" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-light-outline-variant text-light-primary hover:border-brand-gold">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div id="checkout-modal" class="overlay hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-light-on-surface/40 sm:p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="panel panel-up relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-lg sm:rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+      <button type="button" data-close aria-label="Close checkout" class="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-outline-variant hover:border-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+
+      <form id="checkout-form" novalidate class="flex flex-col gap-gutter-md">
+        <div>
+          <h2 id="checkout-title" class="font-headline text-headline-md text-light-primary">Delivery Details</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Order total <span id="checkout-total" class="font-mono text-light-primary">₹0</span> · Free shipping</p>
+        </div>
+        <label class="field"><span>Full name</span><input name="name" required autocomplete="name"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="field"><span>Mobile number</span><input name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <label class="field"><span>Address</span><textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="field"><span>City</span><input name="city" required autocomplete="address-level2"></label>
+          <label class="field"><span>PIN code</span><input name="pin" required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code"></label>
+        </div>
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">Payment</legend>
+          <label class="pay-option"><input type="radio" name="payment" value="UPI" checked> UPI / Cards / Netbanking</label>
+          <label class="pay-option"><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
+        </fieldset>
+        <p id="checkout-error" class="hidden font-body text-body-sm text-light-error" role="alert"></p>
+        <button type="submit" class="w-full rounded-full bg-light-primary py-gutter-md text-light-on-primary hover:bg-light-primary-container">
+          <span class="font-label text-label-lg">Place Order</span>
+        </button>
+      </form>
+
+      <div id="order-success" class="hidden flex-col items-center text-center gap-gutter-md py-gutter-lg">
+        <span class="material-symbols-outlined text-[56px] text-light-secondary" aria-hidden="true">check_circle</span>
+        <h2 class="font-headline text-headline-md text-light-primary">Thank you!</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Your order <span id="order-id" class="font-mono text-light-primary"></span> has been received. We'll confirm on your mobile number shortly.</p>
+        <button type="button" data-close class="rounded-full bg-light-primary px-gutter-xl py-gutter-sm text-light-on-primary"><span class="font-label text-label-lg">Continue Shopping</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-[70] rounded-full bg-brand-maroon px-gutter-lg py-gutter-sm text-center text-light-on-primary border border-brand-gold" role="status" aria-live="polite">
+    <span id="toast-msg" class="font-label text-label-md"></span>
+  </div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
