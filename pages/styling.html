@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Video Styling — Vastrika Waves</title>
+  <meta name="description" content="Book a free video styling call and see any Vastrika Waves saree live.">
+  <meta name="theme-color" content="#4D1219">
+  <link rel="icon" type="image/png" href="../assets/img/logo.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms"></script>
+  <script src="../assets/js/config/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500;600;700&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="bg-ivory-ground text-light-on-surface font-body antialiased" data-root="../" data-nav="care">
+  <div class="min-h-screen flex flex-col">
+    <div id="site-header"></div>
+    <main id="top" class="flex-1">
+      <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl py-gutter-xl lg:py-section">
+          <span class="font-label text-label-md text-light-secondary uppercase tracking-wider">Video Styling</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-lg text-light-on-surface text-balance mt-gutter-xs">Book a Video Styling Call</h1>
+          <p class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant max-w-prose mt-gutter-sm">See any saree live on a video call with our stylists before you buy.</p>
+        </div>
+      </section>
+      <section class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl py-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+            <form id="styling-form" novalidate class="flex flex-col gap-gutter-md">
+              <label class="field"><span>Full name</span><input name="name" required autocomplete="name"></label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="field"><span>Mobile / WhatsApp</span><input name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit number"></label>
+                <label class="field"><span>Email</span><input name="email" type="email" required></label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="field"><span>Preferred date</span><input id="styling-date" name="date" type="date" required></label>
+                <label class="field"><span>Preferred time</span><select name="slot" required><option value="">Select a slot</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+              </div>
+              <label class="field"><span>Saree you'd like to see</span><select id="styling-saree" name="saree"></select></label>
+              <label class="field"><span>Occasion / notes (optional)</span><textarea name="notes" rows="3"></textarea></label>
+              <button type="submit" class="w-full rounded-full bg-light-primary py-gutter-md text-light-on-primary hover:bg-light-primary-container"><span class="font-label text-label-lg">Request a Call</span></button>
+            </form>
+            <div id="styling-success" class="hidden flex-col items-center text-center gap-gutter-md py-gutter-lg">
+              <span class="material-symbols-outlined text-[56px] text-light-secondary" aria-hidden="true">check_circle</span>
+              <h2 class="font-headline text-headline-md text-light-primary">Thank you!</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Our stylist will reach out to schedule your video call.</p>
+              <a href="../pages/shop.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-primary bg-light-surface-container-lowest px-gutter-xl py-gutter-md text-light-primary transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"><span class="font-label text-label-lg">Keep Browsing</span></a>
+            </div>
+          </div>
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">videocam</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">How it works</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Pick a saree (or tell us the occasion), choose a time, and a stylist will show you pieces live — drape, colour and zari in natural light.</p>
+          </div>
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">schedule</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Call timings</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant"><span class="ph-text">[Add stylist availability, e.g. Mon–Sat 11 AM – 6 PM IST]</span></p>
+          </div>
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">call</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Prefer to talk first?</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Reach us at <span data-site="contact.phone"></span></p>
+          </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+  </div>
+  <div id="site-overlays"></div>
+
+  <script src="../assets/js/data/products.js"></script>
+  <script src="../assets/js/data/site.js"></script>
+  <script src="../assets/js/core/store.js"></script>
+  <script src="../assets/js/components/layout.js"></script>
+  <script src="../assets/js/pages/forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Sarees — Vastrika Waves</title>
+  <meta name="description" content="Browse handpicked Banarasi, Kanjivaram, Chanderi, organza and linen sarees from Vastrika Waves.">
+  <meta name="theme-color" content="#4D1219">
+  <link rel="icon" type="image/png" href="../assets/img/logo.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms"></script>
+  <script src="../assets/js/config/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500;600;700&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="bg-ivory-ground text-light-on-surface font-body antialiased" data-root="../" data-nav="shop">
+  <div class="min-h-screen flex flex-col">
+    <div id="site-header"></div>
+    <main id="top" class="flex-1">
+      <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl py-gutter-xl lg:py-section">
+          <span class="font-label text-label-md text-light-secondary uppercase tracking-wider">The Collection</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-lg text-light-on-surface text-balance mt-gutter-xs">All Sarees</h1>
+          <p class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant max-w-prose mt-gutter-sm">Banarasi, Kanjivaram, Chanderi, organza and handloom linen — filter by weave, occasion or budget.</p>
+        </div>
+      </section>
+      <section class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl py-gutter-xl lg:py-section">
+        <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+          <div class="no-scrollbar -mx-gutter-md px-gutter-md lg:mx-0 lg:px-0 flex items-center gap-gutter-sm overflow-x-auto lg:flex-wrap" role="group" aria-label="Filter sarees by weave"><button type="button" data-filter="All" class="filter-chip"><span class="font-label text-label-md">All Weaves</span></button><button type="button" data-filter="Banarasi" class="filter-chip"><span class="font-label text-label-md">Banarasi</span></button><button type="button" data-filter="Kanjivaram" class="filter-chip"><span class="font-label text-label-md">Kanjivaram</span></button><button type="button" data-filter="Chanderi" class="filter-chip"><span class="font-label text-label-md">Chanderi</span></button><button type="button" data-filter="Organza" class="filter-chip"><span class="font-label text-label-md">Organza</span></button><button type="button" data-filter="Linen" class="filter-chip"><span class="font-label text-label-md">Linen</span></button></div>
+          <div class="no-scrollbar -mx-gutter-md px-gutter-md lg:mx-0 lg:px-0 flex items-center gap-gutter-sm overflow-x-auto lg:flex-wrap" role="group" aria-label="Filter sarees by occasion"><button type="button" data-occasion="All" class="filter-chip"><span class="font-label text-label-md">All Occasions</span></button><button type="button" data-occasion="Bridal & Trousseau" class="filter-chip"><span class="font-label text-label-md">Bridal &amp; Trousseau</span></button><button type="button" data-occasion="Festive Silks" class="filter-chip"><span class="font-label text-label-md">Festive Silks</span></button><button type="button" data-occasion="Handloom Heritage" class="filter-chip"><span class="font-label text-label-md">Handloom Heritage</span></button><button type="button" data-occasion="Contemporary Drapes" class="filter-chip"><span class="font-label text-label-md">Contemporary Drapes</span></button></div>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <span id="result-count" class="font-body text-body-sm text-light-on-surface-variant" aria-live="polite"></span>
+            <div class="flex items-center gap-gutter-md">
+              <label class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant">Price
+                <select id="price-select" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-1 pl-gutter-md pr-8 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="All">Any</option><option value="under-10000">Under ₹10,000</option><option value="10000-20000">₹10,000 – ₹20,000</option><option value="above-20000">Above ₹20,000</option>
+                </select>
+              </label>
+              <label class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant">Sort
+                <select id="sort-select" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-1 pl-gutter-md pr-8 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="featured">Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="name">Name A–Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-sm sm:gap-gutter-md lg:gap-gutter-lg"></div>
+        <div id="empty-state" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center">
+          <p class="font-title text-title-md text-light-on-surface mb-gutter-sm">No sarees match those filters.</p>
+          <button type="button" id="reset-filters-btn" class="inline-flex items-center justify-center rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary"><span class="font-label text-label-md">Show All Sarees</span></button>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+  </div>
+  <div id="site-overlays"></div>
+
+  <script src="../assets/js/data/products.js"></script>
+  <script src="../assets/js/data/site.js"></script>
+  <script src="../assets/js/core/store.js"></script>
+  <script src="../assets/js/components/layout.js"></script>
+  <script src="../assets/js/components/catalog.js"></script>
+  <script src="../assets/js/pages/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* Vastrika Waves — small additions on top of Tailwind */
+.material-symbols-outlined {
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+  overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+}
+html { scroll-behavior: smooth; }
+body.no-scroll { overflow: hidden; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Image placeholder while loading or if a remote image fails */
+.img-fallback { background: #FAEAEA; }
+
+/* Filter chips */
+.filter-chip {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  border-radius: 9999px; border: 1px solid #D9C1C1; background: #fff; color: #211A1A;
+  padding: 8px 16px; transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out;
+}
+.filter-chip:hover { border-color: #300007; color: #300007; }
+.filter-chip[aria-pressed="true"] { border-color: #300007; background: #300007; color: #fff; }
+
+/* Mobile menu links */
+.menu-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid #F4E5E4;
+  font-family: "Poppins", system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #211A1A;
+}
+.menu-link:hover { color: #300007; }
+.menu-link .material-symbols-outlined { color: #867272; font-size: 20px; }
+
+/* Checkout form fields */
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field > span { font-family: "Poppins", system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .4px; color: #534343; }
+.field input, .field textarea {
+  width: 100%; border-radius: 12px; border: 1px solid #D9C1C1; background: #FAF7F2;
+  padding: 10px 14px; font-size: 14px; color: #211A1A;
+}
+.field input:focus, .field textarea:focus { border-color: #300007; box-shadow: none; outline: none; }
+.field.invalid input, .field.invalid textarea { border-color: #BA1A1A; }
+.pay-option {
+  display: flex; align-items: center; gap: 10px; border: 1px solid #D9C1C1; border-radius: 12px;
+  padding: 10px 14px; font-size: 14px; cursor: pointer;
+}
+.pay-option:has(input:checked) { border-color: #300007; background: #FFF0F0; }
+.pay-option input { color: #300007; }
+
+/* Overlay + panel animations */
+.overlay { animation: fadeIn .28s cubic-bezier(.2,0,0,1); }
+.panel-right { animation: slideRight .28s cubic-bezier(.2,0,0,1); }
+.panel-left { animation: slideLeft .28s cubic-bezier(.2,0,0,1); }
+.panel-up { animation: slideUp .28s cubic-bezier(.2,0,0,1); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideRight { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes slideLeft { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .overlay, .panel-right, .panel-left, .panel-up { animation: none; }
+}
+
+/* ---------- Additions for the multi-page build (same palette as above) ---------- */
+
+/* Placeholder for information that has not been supplied yet: [square-bracket text] */
+.ph-text {
+  display: inline-block; border: 1px dashed #C89D48; background: #FFF0F0; color: #7B5802;
+  border-radius: 6px; padding: 1px 8px; font-size: 13px; line-height: 20px;
+}
+/* Placeholder block for photos or sections that are not ready */
+.ph-box {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  border: 1px dashed #C89D48; background: #FAEAEA; color: #7B5802; border-radius: 12px; padding: 16px;
+  font-size: 13px;
+}
+
+/* Readable long-form text (policies, care guide, story) */
+.prose-vw h2 { font-family: "Playfair", Georgia, serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #300007; margin: 32px 0 8px; }
+.prose-vw h3 { font-family: "Poppins", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #211A1A; margin: 20px 0 4px; }
+.prose-vw p, .prose-vw li { font-size: 14px; line-height: 24px; color: #534343; }
+.prose-vw p { margin: 8px 0; }
+.prose-vw ul { list-style: disc; padding-left: 20px; margin: 8px 0; }
+.prose-vw a { color: #7B5802; text-decoration: underline; }
+
+/* FAQ accordion (native <details>) */
+.faq-item { border: 1px solid #D9C1C1; border-radius: 12px; background: #fff; padding: 0 20px; }
+.faq-item[open] { border-color: #C89D48; }
+.faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; font-family: "Poppins", system-ui, sans-serif; font-weight: 500; color: #211A1A; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 22px; color: #7B5802; line-height: 1; }
+.faq-item[open] summary::after { content: "–"; }
+.faq-item .faq-body { padding: 0 0 16px; font-size: 14px; line-height: 24px; color: #534343; }
+
+/* Select + generic inputs on forms outside checkout */
+.field select { width: 100%; border-radius: 12px; border: 1px solid #D9C1C1; background: #FAF7F2; padding: 10px 14px; font-size: 14px; color: #211A1A; }
+.field select:focus { border-color: #300007; box-shadow: none; outline: none; }
+.field.invalid select { border-color: #BA1A1A; }
+
+/* Product gallery thumbnails */
+.thumb { border: 1px solid #D9C1C1; border-radius: 8px; overflow: hidden; background: #FAEAEA; }
+.thumb[aria-pressed="true"] { border-color: #300007; }

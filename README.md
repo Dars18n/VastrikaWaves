@@ -1,0 +1,90 @@
+# Vastrika Waves — Storefront
+
+A multi-page static storefront for Vastrika Waves (curated Indian sarees). No build step.
+Brand colours, fonts and type scale are unchanged from the original design (`assets/js/config/tailwind.config.js`).
+
+## Run it
+Use a tiny local server (recommended, so links like `pages/product.html?id=vw-01` behave like a real site):
+
+```powershell
+py -m http.server 8000      # Windows
+# python3 -m http.server 8000   # macOS / Linux
+```
+Then open http://localhost:8000. Opening `index.html` by double-click also works.
+Tailwind and Google Fonts load from their CDNs, so you need an internet connection.
+
+## Structure
+```
+vastrika-waves/
+├── index.html                    Home (hero, occasions, curated edit, story, reviews, care)
+├── 404.html                      Not-found page
+├── pages/
+│   ├── shop.html                 All sarees: weave / occasion / price filters, search, sort (URL-driven)
+│   ├── collections.html          Browse by occasion and by weave
+│   ├── product.html              Product detail (?id=vw-01): gallery, specs, PIN check, related
+│   ├── cart.html                 Full shopping bag
+│   ├── checkout.html             Delivery details + payment choice
+│   ├── order-confirmation.html   Order receipt
+│   ├── wishlist.html             Saved sarees
+│   ├── about.html  weavers.html  Brand story, weaving clusters
+│   ├── silk-care.html  shipping-returns.html  faq.html   Customer care
+│   ├── styling.html              Book a video styling call
+│   ├── contact.html              Contact form + details
+│   ├── admin.html                Admin panel (see "Admin panel" below)
+│   └── privacy.html  terms.html  Legal (drafts)
+└── assets/
+    ├── css/styles.css            Small extras on top of Tailwind (chips, drawers, placeholders)
+    ├── js/
+    │   ├── config/tailwind.config.js   Brand colours, fonts, type scale (unchanged)
+    │   ├── data/products.js            Saree catalog — edit here to add/re-price sarees
+    │   ├── data/site.js                Contact details, social links, nav, shipping settings
+    │   ├── core/store.js               Wishlist, bag, storage, toast, image placeholders, product card
+    │   ├── components/layout.js        Shared header, footer, mobile menu, bag + wishlist drawers
+    │   ├── components/catalog.js       Filterable product grid (home + shop)
+    │   └── pages/                      One small script per page
+    └── img/
+        ├── logo.png
+        └── products/ hero/ occasions/ weavers/ about/     ← put photos here
+```
+
+## Admin panel
+Open `pages/admin.html` (also reachable at `pages/admin.html#/vw-portal`). First visit asks you to set a password.
+Tabs: **Dashboard** (revenue, orders, 7-day chart, status distribution, abandoned-cart alert, recent orders) ·
+**Orders** (search, status / payment / time filters, status changes, order details, print invoice, copy emails) ·
+**Products** (add / edit / delete, price, discount %, stock, badge, visibility, photos — changes appear on the storefront) ·
+**Coupons** (create / edit / enable / disable / delete + live tester; customers apply codes in their bag) ·
+**Inquiries** (contact + styling-call messages: mark read / resolved, reply by email) ·
+**Subscribers** (search, copy, export CSV, send mail, delete) ·
+**Abandoned Carts** (captured when a visitor types contact details at checkout; WhatsApp / email follow-up, mark contacted / recovered) ·
+**Customers** (built from orders).
+Everything lives in the browser's `localStorage` (keys `vw-products`, `vw-coupons`, `vw-orders`, `vw-carts`, …), so the admin
+only sees data from the same browser. The password gate is client-side only — put the admin behind real server-side
+authentication when you add a backend. "Auto Sync Razorpay", "Recover Payment by ID" and "Push to Shiprocket" are stubs until
+those APIs are connected (Shiprocket just sets a local flag).
+
+## Placeholders
+- **Photos:** every image slot already points at a file path. Until you add the file, a branded
+  "PHOTO PLACEHOLDER" tile is shown automatically. Just drop a file with the exact name in the folder:
+  - `assets/img/products/vw-01.jpg … vw-08.jpg` (extra gallery shots: `vw-01-2.jpg`, `vw-01-3.jpg`, `vw-01-4.jpg`)
+  - `assets/img/hero/hero-main.jpg`
+  - `assets/img/occasions/bridal.jpg`, `festive.jpg`, `handloom.jpg`, `contemporary.jpg`
+  - `assets/img/occasions/weave-banarasi.jpg`, `weave-kanjivaram.jpg`, `weave-chanderi.jpg`, `weave-organza.jpg`, `weave-linen.jpg`
+  - `assets/img/weavers/varanasi.jpg`, `kanchipuram.jpg`, `chanderi.jpg`, `bhagalpur.jpg`, `kolkata.jpg`
+  - `assets/img/about/founder.jpg`, `loom-hands.jpg`
+- **Missing information:** shown as dashed gold `[Add …]` tags — contact details, founder story,
+  weaver names, customer reviews, certificate numbers, courier/refund details, legal entity, etc.
+  Contact details and social links are set once in `assets/js/data/site.js`.
+  Search the project for `[Add` to find the rest.
+- **Product details** (SKU, fabric composition, stock) are placeholders in `assets/js/data/products.js`.
+
+## What works today
+Filter / search / sort, wishlist and bag (saved in the visitor's browser), product pages, checkout form with
+Indian mobile/PIN validation, order confirmation, styling-call and contact forms, newsletter signup.
+
+## Not connected yet
+- Payments (Razorpay / UPI), real order storage and emails. Orders, styling requests, contact messages and
+  newsletter emails are kept only in the visitor's browser (`localStorage`: `vw-orders`, `vw-styling-requests`,
+  `vw-contact-messages`, `vw-newsletter`) until a backend is added.
+- PIN-code delivery check is a placeholder message until a courier API is connected.
+- Tailwind is loaded from its CDN; compile it to a CSS file before launch.
+- Privacy Policy and Terms are drafts and need legal review.
